@@ -1,0 +1,78 @@
+⚠️ IMPORTANT SETUP INSTRUCTIONS ⚠️
+====================================
+
+Since the training environment doesn't have network access, you need to:
+
+1. Download this entire folder to your local machine
+
+2. Install dependencies:
+   pip install -r requirements.txt
+
+3. Run the model training script FIRST:
+   python train_models.py
+   
+   This will:
+   - Process the dataset
+   - Train all 4 ML models (Classification, Regression, Clustering, ARM)
+   - Save models to models/ folder
+   - Generate processed data files
+   - Takes 2-3 minutes to complete
+
+4. After training completes, run the Streamlit app:
+   streamlit run app.py
+
+5. To deploy on Streamlit Cloud:
+   - Upload ALL files (including models/ folder) to GitHub
+   - Connect to Streamlit Cloud
+   - Deploy!
+
+WHY TRAIN LOCALLY FIRST?
+========================
+- The training script uses XGBoost, scikit-learn, etc. which need to be installed
+- Training takes computational resources that work better locally
+- Once trained, models are saved and can be reused
+- Streamlit Cloud can then load pre-trained models instantly
+
+WHAT YOU'LL GET:
+===============
+After running train_models.py, you'll have:
+
+models/
+├── classification_model.pkl         (XGBoost classifier)
+├── regression_model.pkl             (XGBoost regressor)
+├── clustering_model.pkl             (K-Means model)
+├── scaler.pkl                       (StandardScaler for clustering)
+├── metadata.pkl                     (Feature names, persona profiles)
+├── classification_results.pkl       (Model performance metrics)
+├── regression_results.pkl           (Model performance metrics)
+└── association_rules.csv            (ARM rules with support, confidence, lift)
+
+Plus:
+- processed_data.csv                 (Engineered features)
+- clustered_data.csv                (Data with cluster labels)
+
+TROUBLESHOOTING:
+===============
+If train_models.py fails:
+1. Check Python version (need 3.8+)
+2. Reinstall requirements: pip install -r requirements.txt
+3. Verify dataset file exists: msme_refined_dataset.xlsx
+4. Check error message and install missing packages
+
+If Streamlit app fails:
+1. Make sure you ran train_models.py first
+2. Check that models/ folder exists with all .pkl files
+3. Verify processed_data.csv and clustered_data.csv exist
+
+READY TO GO!
+===========
+Once training completes, you'll have a fully functional dashboard that can:
+- Predict adoption probability for new customers
+- Forecast credit needs
+- Assign customer personas
+- Calculate risk scores
+- Recommend products based on association rules
+- Provide pricing recommendations
+- And much more!
+
+Questions? Check README.md for detailed documentation.

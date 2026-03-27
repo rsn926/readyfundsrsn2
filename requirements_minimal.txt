@@ -1,0 +1,15 @@
+# MINIMAL REQUIREMENTS - Use this if standard requirements.txt fails
+# Replace requirements.txt with this content if deployment fails
+
+streamlit
+pandas
+numpy
+scikit-learn
+xgboost
+matplotlib
+seaborn
+plotly
+openpyxl
+mlxtend
+joblib
+scipy
